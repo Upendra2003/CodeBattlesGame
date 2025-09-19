@@ -1,0 +1,61 @@
+{
+  "test_name": "Hello API Tests",
+  "difficulty": "BEGINNER",
+  "status": "CLEAN",
+  "test_cases": [
+    {
+      "description": "Test GET / endpoint",
+      "request": {
+        "method": "GET",
+        "endpoint": "/",
+        "headers": {}
+      },
+      "expected_response": {
+        "status_code": 200,
+        "content_type": "application/json",
+        "body": {
+          "message": "Hello, World!"
+        }
+      }
+    },
+    {
+      "description": "Test POST /greet endpoint with name",
+      "request": {
+        "method": "POST",
+        "endpoint": "/greet",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "name": "Alice"
+        }
+      },
+      "expected_response": {
+        "status_code": 200,
+        "content_type": "application/json",
+        "body": {
+          "greeting": "Hello, Alice!"
+        }
+      }
+    },
+    {
+      "description": "Test POST /greet endpoint without name",
+      "request": {
+        "method": "POST",
+        "endpoint": "/greet",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {}
+      },
+      "expected_response": {
+        "status_code": 200,
+        "content_type": "application/json",
+        "body": {
+          "greeting": "Hello, Guest!"
+        }
+      }
+    }
+  ],
+  "expected_behavior": "Should respond correctly to GET and POST requests"
+}

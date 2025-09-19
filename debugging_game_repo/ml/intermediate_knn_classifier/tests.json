@@ -1,0 +1,28 @@
+{
+  "test_name": "KNN Classifier Tests",
+  "difficulty": "INTERMEDIATE",
+  "status": "CLEAN",
+  "test_cases": [
+    {
+      "description": "Test KNN classification with k=3",
+      "input": {
+        "X_train": [[1, 2], [2, 3], [3, 1], [6, 5], [7, 7], [8, 6]],
+        "y_train": [0, 0, 0, 1, 1, 1],
+        "X_test": [[2, 2], [7, 6]],
+        "k": 3
+      },
+      "expected_output": [0, 1]
+    },
+    {
+      "description": "Test KNN with k=1",
+      "input": {
+        "X_train": [[1, 1], [2, 2], [3, 3], [4, 4]],
+        "y_train": [0, 0, 1, 1],
+        "X_test": [[1.5, 1.5], [3.5, 3.5]],
+        "k": 1
+      },
+      "expected_output": [0, 1]
+    }
+  ],
+  "expected_behavior": "Should correctly classify test points based on nearest neighbors"
+}

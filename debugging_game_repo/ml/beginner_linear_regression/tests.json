@@ -1,0 +1,33 @@
+{
+  "test_name": "Linear Regression Tests",
+  "difficulty": "BEGINNER",
+  "status": "BUGGY",
+  "test_cases": [
+    {
+      "description": "Test basic linear regression",
+      "input": {
+        "X": [[1, 2], [1, 3], [1, 4], [1, 5]],
+        "y": [2, 4, 6, 8]
+      },
+      "expected_output": {
+        "weights": [0, 2],
+        "error_threshold": 0.1
+      }
+    },
+    {
+      "description": "Test with different data",
+      "input": {
+        "X": [[1, 1], [1, 2], [1, 3]],
+        "y": [1, 3, 5]
+      },
+      "expected_output": {
+        "weights": [-1, 2],
+        "error_threshold": 0.1
+      }
+    }
+  ],
+  "bugs_to_fix": [
+    "Fix matrix multiplication operator",
+    "Add missing return statement"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "test_name": "User CRUD API Tests",
+  "difficulty": "INTERMEDIATE",
+  "status": "BUGGY",
+  "test_cases": [
+    {
+      "description": "Create user with valid data",
+      "request": {
+        "method": "POST",
+        "endpoint": "/users",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "name": "John Doe",
+          "email": "john@example.com"
+        }
+      },
+      "expected_response": {
+        "status_code": 201,
+        "content_type": "application/json",
+        "body": {
+          "id": 1,
+          "name": "John Doe",
+          "email": "john@example.com"
+        }
+      }
+    },
+    {
+      "description": "Get user by ID",
+      "request": {
+        "method": "GET",
+        "endpoint": "/users/1",
+        "headers": {}
+      },
+      "expected_response": {
+        "status_code": 200,
+        "content_type": "application/json",
+        "body": {
+          "id": 1,
+          "name": "John Doe",
+          "email": "john@example.com"
+        }
+      }
+    },
+    {
+      "description": "Create user without required fields",
+      "request": {
+        "method": "POST",
+        "endpoint": "/users",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {}
+      },
+      "expected_response": {
+        "status_code": 400,
+        "content_type": "application/json",
+        "body": {
+          "error": "Missing required fields"
+        }
+      }
+    }
+  ],
+  "bugs_to_fix": [
+    "Add validation for required fields",
+    "Fix user ID assignment",
+    "Return correct HTTP status codes",
+    "Handle type conversion for user_id parameter"
+  ]
+}

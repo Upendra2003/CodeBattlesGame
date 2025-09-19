@@ -1,0 +1,28 @@
+{
+  "test_name": "Neural Network Tests",
+  "difficulty": "ADVANCED",
+  "status": "BUGGY",
+  "test_cases": [
+    {
+      "description": "Test neural network training convergence",
+      "input": {
+        "X": [[0, 0], [0, 1], [1, 0], [1, 1]],
+        "y": [[0], [1], [1], [0]],
+        "epochs": 1000,
+        "learning_rate": 0.1
+      },
+      "expected_output": {
+        "converges": true,
+        "final_cost": "< 0.1"
+      }
+    }
+  ],
+  "bugs_to_fix": [
+    "Fix cost function calculation",
+    "Correct gradient computation for backpropagation"
+  ],
+  "validation_criteria": [
+    "Cost should decrease over epochs",
+    "Network should learn XOR function approximately"
+  ]
+}

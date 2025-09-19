@@ -1,0 +1,77 @@
+{
+  "test_name": "Authentication API Tests",
+  "difficulty": "ADVANCED",
+  "status": "BUGGY",
+  "test_cases": [
+    {
+      "description": "Register new user",
+      "request": {
+        "method": "POST",
+        "endpoint": "/register",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "username": "testuser",
+          "password": "password123"
+        }
+      },
+      "expected_response": {
+        "status_code": 201,
+        "content_type": "application/json",
+        "body": {
+          "message": "User registered"
+        }
+      }
+    },
+    {
+      "description": "Login with correct credentials",
+      "request": {
+        "method": "POST",
+        "endpoint": "/login",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "username": "testuser",
+          "password": "password123"
+        }
+      },
+      "expected_response": {
+        "status_code": 200,
+        "content_type": "application/json",
+        "body": {
+          "token": "secure_jwt_token"
+        }
+      }
+    },
+    {
+      "description": "Login with wrong credentials",
+      "request": {
+        "method": "POST",
+        "endpoint": "/login",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "username": "testuser",
+          "password": "wrongpassword"
+        }
+      },
+      "expected_response": {
+        "status_code": 401,
+        "content_type": "application/json",
+        "body": {
+          "error": "Invalid credentials"
+        }
+      }
+    }
+  ],
+  "security_issues_to_fix": [
+    "Hash passwords before storing",
+    "Use secure token generation",
+    "Implement proper JWT with secret key management",
+    "Add rate limiting to prevent brute force attacks"
+  ],
+  "expected_behavior": "Should securely handle user authentication"
+}

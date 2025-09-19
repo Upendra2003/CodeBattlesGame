@@ -1,0 +1,42 @@
+{
+  "test_name": "Graph DFS Tests",
+  "difficulty": "ADVANCED",
+  "status": "BUGGY",
+  "test_cases": [
+    {
+      "description": "DFS traversal from node A",
+      "input": {
+        "graph": {
+          "A": ["B", "C"],
+          "B": ["D", "E"],
+          "C": ["F"],
+          "D": [],
+          "E": ["F"],
+          "F": []
+        },
+        "start": "A"
+      },
+      "expected_output": ["A", "B", "D", "E", "F", "C"]
+    },
+    {
+      "description": "DFS traversal from node B",
+      "input": {
+        "graph": {
+          "A": ["B", "C"],
+          "B": ["D", "E"],
+          "C": ["F"],
+          "D": [],
+          "E": ["F"],
+          "F": []
+        },
+        "start": "B"
+      },
+      "expected_output": ["B", "D", "E", "F"]
+    }
+  ],
+  "bugs_to_fix": [
+    "Add check for node existence in graph",
+    "Fix visited condition in neighbor traversal"
+  ],
+  "expected_behavior": "Should visit all reachable nodes exactly once in depth-first order"
+}

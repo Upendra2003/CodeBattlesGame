@@ -1,0 +1,40 @@
+{
+  "test_name": "Two Sum Tests",
+  "difficulty": "BEGINNER",
+  "status": "CLEAN",
+  "test_cases": [
+    {
+      "description": "Basic two sum test",
+      "input": {
+        "nums": [2, 7, 11, 15],
+        "target": 9
+      },
+      "expected_output": [0, 1]
+    },
+    {
+      "description": "Two sum with duplicate numbers",
+      "input": {
+        "nums": [3, 3],
+        "target": 6
+      },
+      "expected_output": [0, 1]
+    },
+    {
+      "description": "Two sum with negative numbers",
+      "input": {
+        "nums": [-1, -2, -3, -4, -5],
+        "target": -8
+      },
+      "expected_output": [2, 4]
+    },
+    {
+      "description": "No solution exists",
+      "input": {
+        "nums": [1, 2, 3],
+        "target": 7
+      },
+      "expected_output": []
+    }
+  ],
+  "expected_behavior": "Should return indices of two numbers that add up to target"
+}
